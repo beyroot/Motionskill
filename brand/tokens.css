@@ -1,0 +1,12 @@
+/* Cryptoyar Motion Kit — design tokens (RTL / Persian) */
+@font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+:root {
+  --bg: #070B14; --bg-2: #0D1322; --panel: #111A2E; --line: #1E2A44;
+  --text: #E8EDF7; --muted: #8A97B4; --dim: #5B6785;
+  --gold: #F7B500; --gold-2: #FFD866; --cyan: #22D3EE; --violet: #A78BFA;
+  --up: #16C784; --down: #EA3943;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms; --dur-pop: 180ms; --dur-menu: 220ms; --dur-sheet: 400ms;
+  --radius: 22px; --font: "Vazirmatn", Tahoma, sans-serif;
+  --mono: "Cascadia Code", "JetBrains Mono", Consolas, "Vazirmatn", monospace;
+}
