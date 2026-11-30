@@ -1,6 +1,9 @@
-# Cryptoyar Motion Kit — نصب ابزارهای خط فرمان روی ویندوز ۱۱
+﻿# Cryptoyar Motion Kit — نصب ابزارهای خط فرمان روی ویندوز ۱۱
 # اجرا: PowerShell (Admin نیاز نیست) →  powershell -ExecutionPolicy Bypass -File scripts\install-tools.ps1
+# Whisper/WhisperX عمداً نصب نمی‌شوند (حجم زیاد). برای زیرنویس سبک: -WithCaptions  (faster-whisper)
+param([switch]$WithCaptions)
 $ErrorActionPreference = "Continue"
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
 function Step($t){ Write-Host "`n▶ $t" -ForegroundColor Cyan }
 
 Step "پایه: FFmpeg, Node 22, Python 3.12, Git (winget)"
@@ -9,10 +12,10 @@ winget install --id OpenJS.NodeJS.LTS -e
 winget install --id Python.Python.3.12 -e
 winget install --id Git.Git -e
 
-Step "پایتون: whisper, whisperX, silero-vad, auto-editor, PySceneDetect, OpenTimelineIO, yt-dlp, faster-whisper"
+Step "پایتون: yt-dlp, auto-editor, PySceneDetect, OpenTimelineIO"
 py -3.12 -m pip install --upgrade pip
-py -3.12 -m pip install yt-dlp auto-editor "scenedetect[opencv]" opentimelineio faster-whisper silero-vad
-py -3.12 -m pip install openai-whisper whisperx   # سنگین (torch) — روی CPU کار می‌کند، کند است
+py -3.12 -m pip install yt-dlp auto-editor "scenedetect[opencv]" opentimelineio
+if ($WithCaptions) { py -3.12 -m pip install faster-whisper }   # ~۲۰۰MB + مدل در اولین اجرا
 
 Step "Node: HyperFrames CLI, Remotion, editly, ffmpeg-skill, Playwright"
 npm i -g hyperframes editly ffmpeg-skill
