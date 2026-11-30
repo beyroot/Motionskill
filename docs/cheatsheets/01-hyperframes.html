@@ -1,0 +1,47 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>۱ · HyperFrames — چیت‌شیت Cryptoyar</title><link rel="stylesheet" href="../../brand/tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.mono,code,pre{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg-2);font-size:17px;font-weight:600;white-space:nowrap}
+.bgfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none}
+</style>
+<style>
+body{width:1080px;min-height:1350px;padding:56px 60px;position:relative;overflow:hidden;--c:#F7B500}
+.top{display:flex;align-items:center;gap:22px}
+.num{width:96px;height:96px;border-radius:26px;background:var(--c);color:#000;display:grid;place-items:center;font-size:48px;font-weight:900;box-shadow:0 0 60px color-mix(in srgb,var(--c) 45%,transparent)}
+h1{font-size:60px;font-weight:900;letter-spacing:-.5px;direction:ltr;text-align:right}
+.repo{color:var(--muted);font-size:19px;margin-top:4px}
+.chips{display:flex;gap:10px;margin:26px 0 30px;flex-wrap:wrap}
+.what{font-size:30px;line-height:1.75;font-weight:500}
+h2{font-size:20px;color:var(--c);font-weight:800;margin:34px 0 14px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.trig{background:var(--panel);border:1px solid var(--line);border-inline-start:6px solid var(--c);border-radius:18px;padding:20px 26px;font-size:27px;font-weight:700}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px}
+.step{flex:1 1 150px;max-width:220px;background:linear-gradient(180deg,var(--panel),var(--bg-2));border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:19px;line-height:1.55;display:flex;flex-direction:column;gap:6px}
+.step b{color:var(--c);font-size:22px;font-weight:900}
+.arr{align-self:center;color:var(--c);font-size:26px;font-weight:900}
+pre{background:#05080F;border:1px solid var(--line);border-radius:16px;padding:18px 22px;font-size:19px;line-height:1.9;color:#CFE3FF;white-space:pre-wrap;text-align:start;direction:ltr}
+pre .p{color:var(--c)}
+.sks{display:flex;flex-wrap:wrap;gap:8px}
+.sk{font-size:16px;padding:6px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,var(--bg-2));border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.none{color:var(--muted);font-size:18px}
+.cy{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(90deg,rgba(247,181,0,.12),transparent);border:1px solid rgba(247,181,0,.35);border-radius:18px;padding:20px 24px;font-size:24px;line-height:1.7}
+.cy i{font-style:normal;font-size:34px}
+.inst{font-size:18px;color:var(--muted);margin-top:10px}.inst code{color:var(--gold-2)}
+footer{margin-top:40px;display:flex;justify-content:space-between;color:var(--dim);font-size:16px}
+footer b{color:var(--gold)}
+</style></head><body>
+<div class="bgfx"><div class="glow" style="width:520px;height:520px;background:var(--c);top:-220px;left:-160px"></div></div>
+<div class="top"><div class="num">۱</div><div><h1>HyperFrames</h1><div class="repo mono">github.com/heygen-com/hyperframes</div></div></div>
+<div class="chips"><span class="chip" style="color:var(--c)">🎬 ساخت و رندر ویدیو با کد</span><span class="chip">اسکیل + CLI</span><span class="chip" style="color:var(--up)">✓ ویندوز</span></div>
+<p class="what">ویدیو را با HTML/CSS/GSAP می‌نویسی و MP4 می‌گیری؛ هر فریم تابعی از زمان است.</p>
+<h2>🗣️ کِی صدایش بزنم؟</h2><div class="trig">«یه ویدیوی ۱۵ ثانیه‌ای معرفی سیگنال BTC بساز»</div>
+<h2>⚙️ وقتی صدا زده شود چه اتفاقی می‌افتد؟</h2><div class="flow"><div class="step"><b>۱</b><span>hf-motion-doctrine بارگذاری می‌شود</span></div><div class="arr">←</div><div class="step"><b>۲</b><span>صحنه‌ها به HTML + تایم‌لاین GSAP</span></div><div class="arr">←</div><div class="step"><b>۳</b><span>lint و پیش‌نمایش</span></div><div class="arr">←</div><div class="step"><b>۴</b><span>رندر فریم‌به‌فریم با Chrome</span></div><div class="arr">←</div><div class="step"><b>۵</b><span>MP4 نهایی</span></div></div>
+<h2>⌨️ دستورات کلیدی</h2><pre><div style="direction:ltr"><span class="p">›</span> npx hyperframes init cryptoyar-promo</div><div style="direction:ltr"><span class="p">›</span> npx hyperframes preview</div><div style="direction:ltr"><span class="p">›</span> npx hyperframes lint</div><div style="direction:ltr"><span class="p">›</span> npx hyperframes render --fps 30 -o out.mp4</div></pre>
+<div class="inst">نصب: <code class="mono" style="direction:ltr">npm i -g hyperframes</code></div>
+<h2>🧩 اسکیل‌های نصب‌شده در پروژه</h2><div class="sks"><span class="sk mono">/hf-hyperframes</span><span class="sk mono">/hf-hyperframes-cli</span><span class="sk mono">/hf-media-use</span><span class="sk mono">/hf-slideshow</span><span class="sk mono">/hf-motion-doctrine</span><span class="sk mono">/hf-cut-the-curve</span><span class="sk mono">/hf-seam-craft</span><span class="sk mono">/hf-captions-overlay</span><span class="sk mono">/hf-style-sampling</span><span class="sk mono">/hf-reverse-any-video</span><span class="sk mono">/hf-remotion-to-hyperframes</span><span class="sk mono">/hf-figma</span><span class="sk mono">/hf-hyperframes-registry</span><span class="sk mono">/hf-oversized-cursor</span><span class="sk mono">/hf-changelog-video</span></div>
+<h2>₿ کاربرد در Cryptoyar</h2><div class="cy"><i>🎯</i><div>موتور اصلی ویدیوهای برند Cryptoyar: اینترو، کارت قیمت، اعلان سیگنال.</div></div>
+<footer><span><b>Cryptoyar</b> Motion Kit · چیت‌شیت ۱ از ۳۳</span><span class="mono">docs/cheatsheets/01-hyperframes.html</span></footer>
+</body></html>

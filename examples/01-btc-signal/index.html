@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Vazirmatn"; src: url("assets/fonts/Vazirmatn-Variable.woff2") format("woff2"); font-weight: 100 900; }
+      :root { --ground: #070B14; --panel: #111A2E; --line: #1E2A44; --ink: #E8EDF7; --muted: #8A97B4;
+              --gold: #F7B500; --up: #16C784; --font-display: "Vazirmatn"; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; font-family: var(--font-display); color: var(--ink); direction: rtl; }
+      .full { position: absolute; inset: 0; }
+      #bg .halo { position: absolute; width: 1100px; height: 1100px; border-radius: 50%; filter: blur(120px); }
+      #h1 { background: var(--gold); opacity: .22; top: -420px; left: -380px; }
+      #h2 { background: #22D3EE; opacity: .12; bottom: -500px; right: -420px; }
+      #grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 90px 90px; opacity: .35; }
+      /* intro */
+      #intro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+      #coin { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFE08A, var(--gold) 55%, #A87400); display: grid; place-items: center; font-size: 130px; font-weight: 900; color: #3A2800; box-shadow: 0 0 120px rgba(247,181,0,.45); }
+      #brand { font-size: 128px; font-weight: 900; letter-spacing: -2px; }
+      #brand em { font-style: normal; color: var(--gold); }
+      #tag { font-size: 46px; color: var(--muted); font-weight: 500; }
+      /* card */
+      #card { display: flex; flex-direction: column; justify-content: center; padding: 0 90px; gap: 40px; }
+      #kicker { font-size: 44px; font-weight: 800; color: var(--gold); }
+      #pair { display: flex; align-items: center; gap: 24px; font-size: 64px; font-weight: 900; }
+      #pair .sym { direction: ltr; }
+      #pair .dot { width: 84px; height: 84px; border-radius: 50%; background: #F7931A; display: grid; place-items: center; font-size: 52px; color: #fff; }
+      #price { font-size: 168px; font-weight: 900; letter-spacing: -3px; font-variant-numeric: tabular-nums; direction: ltr; text-align: right; }
+      #chg { align-self: flex-start; display: inline-flex; gap: 14px; align-items: center; padding: 16px 34px; border-radius: 999px; background: rgba(22,199,132,.14); border: 2px solid rgba(22,199,132,.5); color: var(--up); font-size: 52px; font-weight: 800; }
+      #chart { width: 900px; height: 420px; background: var(--panel); border: 2px solid var(--line); border-radius: 36px; padding: 30px; }
+      #chart svg { width: 100%; height: 100%; overflow: visible; }
+      #levels { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .lv { background: var(--panel); border: 2px solid var(--line); border-radius: 28px; padding: 26px 30px; }
+      .lv small { display: block; font-size: 32px; color: var(--muted); }
+      .lv b { font-size: 56px; font-weight: 900; }
+      /* cta */
+      #cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; text-align: center; padding: 0 80px; }
+      #cta h2 { font-size: 96px; font-weight: 900; line-height: 1.3; }
+      #cta h2 em { font-style: normal; color: var(--gold); }
+      #btn { font-size: 54px; font-weight: 800; background: var(--gold); color: #1A1200; padding: 28px 64px; border-radius: 999px; }
+      #disc { font-size: 30px; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+      <div id="bg" class="clip full" data-start="0" data-duration="10" data-track-index="0">
+        <div id="grid"></div><div id="h1" class="halo"></div><div id="h2" class="halo"></div>
+      </div>
+
+      <div id="intro" class="clip full" data-start="0" data-duration="2.6" data-track-index="1">
+        <div id="coin">₿</div>
+        <div id="brand">کریپتو<em>یار</em></div>
+        <div id="tag">سیگنال روز · تحلیل تکنیکال</div>
+      </div>
+
+      <div id="card" class="clip full" data-start="2.4" data-duration="5.0" data-track-index="2">
+        <div id="kicker">📈 سیگنال خرید</div>
+        <div id="pair"><span class="dot">₿</span><span>بیت‌کوین</span><span class="sym">BTC/USDT</span></div>
+        <div id="price">$0</div>
+        <div id="chg"><span>▲</span><span id="pct">۰٪+</span></div>
+        <div id="chart">
+          <svg viewBox="0 0 840 360" preserveAspectRatio="none">
+            <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16C784" stop-opacity=".35"/><stop offset="1" stop-color="#16C784" stop-opacity="0"/></linearGradient></defs>
+            <path id="area" d="M0,300 L70,280 L140,290 L210,240 L280,255 L350,200 L420,215 L490,160 L560,175 L630,120 L700,95 L770,70 L840,40 L840,360 L0,360 Z" fill="url(#fill)"/>
+            <path id="line" d="M0,300 L70,280 L140,290 L210,240 L280,255 L350,200 L420,215 L490,160 L560,175 L630,120 L700,95 L770,70 L840,40" fill="none" stroke="#16C784" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle id="tip" cx="840" cy="40" r="14" fill="#16C784"/>
+          </svg>
+        </div>
+        <div id="levels">
+          <div class="lv"><small>ورود</small><b>۹۸٬۴۰۰</b></div>
+          <div class="lv"><small>هدف</small><b style="color:var(--up)">۱۰۴٬۰۰۰</b></div>
+        </div>
+      </div>
+
+      <div id="cta" class="clip full" data-start="7.3" data-duration="2.7" data-track-index="3">
+        <h2>تحلیل کامل<br>در <em>کریپتویار</em></h2>
+        <div id="btn">همین حالا ببین ←</div>
+        <div id="disc">این محتوا آموزشی است و توصیه‌ی مالی نیست.</div>
+      </div>
+    </div>
+    <script>
+      const fa = s => String(s).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+      const tl = gsap.timeline({ paused: true });
+      // intro: crisp ease-out entrances, never from scale(0)
+      tl.fromTo("#coin", { opacity: 0, scale: 0.85, rotate: -40 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.7, ease: "expo.out" }, 0.1);
+      tl.fromTo("#brand", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 0.35);
+      tl.fromTo("#tag", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.55);
+      tl.to("#intro > *", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in", stagger: 0.04 }, 2.2);
+      // card
+      tl.fromTo(["#kicker", "#pair", "#price", "#chg"], { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.08 }, 2.45);
+      const p = { v: 92000, c: 0 };
+      tl.to(p, { v: 98420, c: 4.2, duration: 1.6, ease: "expo.out",
+        onUpdate: () => {
+          document.getElementById("price").textContent = "$" + Math.round(p.v).toLocaleString("en-US");
+          document.getElementById("pct").textContent = fa(p.c.toFixed(1)) + "٪+";
+        } }, 2.7);
+      tl.fromTo("#chart", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 2.8);
+      const len = 1100;
+      tl.fromTo("#line", { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" }, 3.0);
+      tl.fromTo("#area", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power1.out" }, 3.9);
+      tl.fromTo("#tip", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.35);
+      tl.fromTo(".lv", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out", stagger: 0.1 }, 4.5);
+      tl.to("#card > *", { opacity: 0, y: -30, duration: 0.3, ease: "power2.in", stagger: 0.03 }, 7.0);
+      // cta
+      tl.fromTo("#cta h2", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 7.4);
+      tl.fromTo("#btn", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 7.65);
+      tl.fromTo("#disc", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 7.9);
+      tl.fromTo("#h1", { x: 0 }, { x: 160, duration: 10, ease: "none" }, 0);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
